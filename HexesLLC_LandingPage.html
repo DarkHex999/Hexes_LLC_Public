@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HEXES LLC — SaaS & E-Commerce Ventures</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+      <!-- ═════ FAVICON ═════ -->
+  <!-- Using SVG Data URI for the Favicon based on the Logo Polygon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 30%22><polygon points=%2215,1.5 27,8.5 27,21.5 15,28.5 3,21.5 3,8.5%22 fill=%22%235b53f5%22/><polygon points=%2215,7 23,11.5 23,18.5 15,23 7,18.5 7,11.5%22 fill=%22%23eeecff%22/></svg>">
+    <style>
+            :root {
+                --bg: #f7f8fc;
+                --surface: #ffffff;
+                --border: #e4e7f0;
+                --text-primary: #0d0f1a;
+                --text-secondary: #5a5f7a;
+                --text-muted: #9098b8;
+                --accent: #5b53f5;
+                --accent-hover: #4740e0;
+                --accent-soft: #eeecff;
+                --grid-color: rgba(100,110,200,0.05);
+                --radius: 12px;
+                --radius-lg: 20px;
+                --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+                --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            }
+
+            *, *::before, *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                font-family: 'DM Sans', sans-serif;
+                background: var(--bg);
+                color: var(--text-primary);
+                line-height: 1.6;
+                overflow-x: hidden;
+            }
+
+            /* ══════════════════════════════
+           NAV
+        ══════════════════════════════ */
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                z-index: 200;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 40px;
+                height: 70px;
+                background: rgba(247,248,252,0.85);
+                backdrop-filter: blur(20px);
+                border-bottom: 1px solid rgba(228,231,240,0.5);
+                transition: all 0.3s ease;
+            }
+
+            .nav-logo {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-weight: 600;
+                font-size: 15px;
+                color: var(--text-primary);
+                text-decoration: none;
+            }
+
+            .nav-links {
+                display: flex;
+                align-items: center;
+                gap: 32px;
+                list-style: none;
+            }
+
+                .nav-links a {
+                    font-size: 14px;
+                    font-weight: 400;
+                    color: var(--text-secondary);
+                    text-decoration: none;
+                    transition: color 0.2s;
+                }
+
+                    .nav-links a:hover {
+                        color: var(--text-primary);
+                    }
+
+            .nav-cta {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .btn-ghost {
+                padding: 8px 20px;
+                border-radius: var(--radius);
+                border: 1px solid var(--border);
+                background: white;
+                font-size: 14px;
+                font-weight: 500;
+                color: var(--text-primary);
+                cursor: pointer;
+                text-decoration: none;
+                transition: all 0.3s ease;
+            }
+
+                .btn-ghost:hover {
+                    border-color: var(--accent);
+                    transform: translateY(-1px);
+                }
+
+            .btn-primary {
+                padding: 9px 22px;
+                border-radius: var(--radius);
+                background: var(--accent);
+                color: white;
+                border: none;
+                font-size: 14px;
+                font-weight: 500;
+                cursor: pointer;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+            }
+
+                .btn-primary:hover {
+                    background: var(--accent-hover);
+                    box-shadow: 0 4px 14px rgba(91,83,245,0.3);
+                    transform: translateY(-1px);
+                }
+
+            /* ══════════════════════════════
+           PERFUME 3D HERO SECTION
+        ══════════════════════════════ */
+            .perfume-wrapper {
+                position: relative;
+                width: 100%;
+                height: 100vh;
+                min-height: 700px;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: radial-gradient(circle at 50% 0%, #ffffff 0%, #f0f2f8 100%);
+                perspective: 1200px;
+            }
+
+            .perfume-scene {
+                position: relative;
+                width: 100%;
+                height: 100%;
+                transform-style: preserve-3d;
+                will-change: transform;
+            }
+
+            /* --- Layers --- */
+            .p-layer {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                /* FIX: Added flex-direction: column to stack elements vertically */
+                flex-direction: column;
+                pointer-events: none;
+                will-change: transform;
+            }
+
+                /* 1. Background Grid (Deepest) */
+                .p-layer.grid {
+                    z-index: 1;
+                    background-image: linear-gradient(rgba(91,83,245,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(91,83,245,0.03) 1px, transparent 1px);
+                    background-size: 60px 60px;
+                    opacity: 0.5;
+                }
+
+                /* 2. Floating Particles (Mist/Dust) */
+                .p-layer.particles {
+                    z-index: 2;
+                }
+
+            .particle {
+                position: absolute;
+                background: var(--accent);
+                border-radius: 50%;
+                opacity: 0.3;
+                filter: blur(1px);
+                animation: floatParticle 8s infinite ease-in-out;
+            }
+
+            @keyframes floatParticle {
+                0%, 100% {
+                    transform: translateY(0) scale(1);
+                }
+
+                50% {
+                    transform: translateY(-40px) scale(1.5);
+                }
+            }
+
+            /* 3. Main Abstract Object (The "Bottle/Core") */
+            .p-layer.main-object {
+                z-index: 3;
+            }
+
+            .glass-hex-stack {
+                position: relative;
+                width: 300px;
+                height: 340px;
+                transform-style: preserve-3d;
+                animation: breathe 6s ease-in-out infinite;
+            }
+
+            @keyframes breathe {
+                0%, 100% {
+                    transform: translateY(0) rotateX(0deg);
+                }
+
+                50% {
+                    transform: translateY(-15px) rotateX(2deg);
+                }
+            }
+
+            .hex-plate {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 220px;
+                height: 260px;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(91, 83, 245, 0.15);
+                backdrop-filter: blur(4px);
+                clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+                box-shadow: 0 0 30px rgba(91,83,245,0.05);
+            }
+
+                .hex-plate:nth-child(1) {
+                    transform: translate(-50%, -50%) translateZ(0px) scale(1.0);
+                    border-color: rgba(91,83,245,0.3);
+                    background: rgba(91,83,245,0.05);
+                }
+
+                .hex-plate:nth-child(2) {
+                    transform: translate(-50%, -50%) translateZ(20px) scale(1.05);
+                    opacity: 0.8;
+                }
+
+                .hex-plate:nth-child(3) {
+                    transform: translate(-50%, -50%) translateZ(40px) scale(1.1);
+                    opacity: 0.6;
+                }
+
+                .hex-plate:nth-child(4) {
+                    transform: translate(-50%, -50%) translateZ(60px) scale(1.15);
+                    opacity: 0.4;
+                }
+
+            /* 4. Content Layer (Text) */
+            .p-layer.content {
+                z-index: 10;
+                pointer-events: auto;
+                text-align: center;
+                padding: 0 20px; /* Add padding so text doesn't hit edges on mobile */
+            }
+
+            .badge-dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: var(--accent);
+                box-shadow: 0 0 0 4px var(--accent-soft);
+            }
+
+            .badge-label {
+                background: var(--accent-soft);
+                color: var(--accent);
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.05em;
+                padding: 3px 8px;
+                border-radius: 100px;
+            }
+
+            .hero-title {
+                font-family: 'Instrument Serif', serif;
+                font-size: clamp(48px, 7vw, 90px);
+                font-weight: 400;
+                line-height: 1;
+                letter-spacing: -0.03em;
+                color: var(--text-primary);
+                margin-bottom: 24px;
+                animation: fadeUp 1s 0.2s ease forwards;
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+                .hero-title em {
+                    font-style: italic;
+                    color: var(--accent);
+                    background: linear-gradient(135deg, var(--accent), #7c76f7);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                }
+
+            .hero-sub {
+                font-size: 18px;
+                color: var(--text-secondary);
+                max-width: 600px;
+                margin: 0 auto 40px;
+                font-weight: 300;
+                line-height: 1.7;
+                animation: fadeUp 1s 0.3s ease forwards;
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            .hero-actions {
+                display: flex;
+                flex-direction: row; /* Actions are buttons, keep them row */
+                align-items: center;
+                justify-content: center;
+                gap: 16px;
+                flex-wrap: wrap;
+                animation: fadeUp 1s 0.4s ease forwards;
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            .btn-hero {
+                padding: 16px 34px;
+                border-radius: var(--radius);
+                background: var(--accent);
+                color: white;
+                font-size: 15px;
+                font-weight: 500;
+                cursor: pointer;
+                border: none;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 9px;
+                transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s;
+                box-shadow: 0 10px 25px rgba(91,83,245,0.25);
+            }
+
+                .btn-hero:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 15px 35px rgba(91,83,245,0.4);
+                }
+
+            .btn-hero-outline {
+                padding: 16px 34px;
+                border-radius: var(--radius);
+                background: rgba(255,255,255,0.6);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255,255,255,0.8);
+                font-size: 15px;
+                font-weight: 500;
+                color: var(--text-primary);
+                cursor: pointer;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                transition: all 0.3s;
+            }
+
+                .btn-hero-outline:hover {
+                    background: white;
+                    transform: translateY(-3px);
+                    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+                }
+
+            /* Gradient Mask at bottom */
+            .perfume-fade {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 200px;
+                background: linear-gradient(to bottom, transparent, var(--bg));
+                z-index: 20;
+                pointer-events: none;
+            }
+
+            /* ══════════════════════════════
+           GENERAL SECTIONS
+        ══════════════════════════════ */
+            .section {
+                padding: 100px 40px;
+                max-width: 1100px;
+                margin: 0 auto;
+            }
+
+            .section-tag {
+                display: inline-block;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--accent);
+                background: var(--accent-soft);
+                padding: 5px 12px;
+                border-radius: 100px;
+                margin-bottom: 16px;
+            }
+
+            .section-title {
+                font-family: 'Instrument Serif', serif;
+                font-size: clamp(32px, 4vw, 48px);
+                font-weight: 400;
+                line-height: 1.12;
+                letter-spacing: -0.02em;
+                max-width: 540px;
+                margin-bottom: 16px;
+            }
+
+            .section-sub {
+                font-size: 16px;
+                color: var(--text-secondary);
+                max-width: 480px;
+                font-weight: 300;
+                line-height: 1.7;
+                margin-bottom: 56px;
+            }
+
+            /* What We Do */
+            .what-layout {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 2px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-lg);
+                overflow: hidden;
+                background: var(--border);
+            }
+
+            .what-card {
+                background: white;
+                padding: 48px 40px;
+            }
+
+                .what-card.dark {
+                    background: var(--text-primary);
+                }
+
+            .what-icon {
+                width: 52px;
+                height: 52px;
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 26px;
+                margin-bottom: 24px;
+            }
+
+            .what-card:not(.dark) .what-icon {
+                background: var(--accent-soft);
+            }
+
+            .what-card.dark .what-icon {
+                background: rgba(255,255,255,0.08);
+            }
+
+            .what-card h3 {
+                font-size: 22px;
+                font-weight: 600;
+                margin-bottom: 12px;
+            }
+
+            .what-card.dark h3 {
+                color: white;
+            }
+
+            .what-card p {
+                font-size: 14px;
+                color: var(--text-secondary);
+                line-height: 1.7;
+                margin-bottom: 20px;
+            }
+
+            .what-card.dark p {
+                color: rgba(255,255,255,0.6);
+            }
+
+            .own-chip {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 6px 14px;
+                border-radius: 100px;
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: 0.04em;
+            }
+
+            .what-card:not(.dark) .own-chip {
+                background: var(--green-soft);
+                color: var(--green);
+                border: 1px solid rgba(18,183,106,0.2);
+            }
+
+            .what-card.dark .own-chip {
+                background: rgba(91,83,245,0.25);
+                color: rgba(160,155,255,1);
+                border: 1px solid rgba(91,83,245,0.3);
+            }
+
+            .pillars-row {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2px;
+                background: var(--border);
+            }
+
+            .pillar-mini {
+                background: white;
+                padding: 28px 32px;
+                border-top: 2px solid transparent;
+                transition: border-color 0.2s;
+            }
+
+                .pillar-mini:hover {
+                    border-color: var(--accent);
+                }
+
+                .pillar-mini h4 {
+                    font-size: 15px;
+                    font-weight: 600;
+                    margin-bottom: 6px;
+                }
+
+                .pillar-mini p {
+                    font-size: 13px;
+                    color: var(--text-secondary);
+                    line-height: 1.6;
+                }
+
+            /* Projects */
+            .projects-grid {
+                display: grid;
+                grid-template-columns: repeat(2,1fr);
+                gap: 24px;
+            }
+
+            .project-card {
+                background: white;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-lg);
+                padding: 36px;
+                box-shadow: var(--shadow-sm);
+                transition: all 0.3s ease;
+                text-decoration: none;
+                color: inherit;
+                display: block;
+                position: relative;
+                overflow: hidden;
+            }
+
+                .project-card:hover {
+                    transform: translateY(-5px);
+                    box-shadow: var(--shadow-glass);
+                    border-color: rgba(91,83,245,0.2);
+                }
+
+                .project-card::after {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    height: 3px;
+                    background: linear-gradient(90deg, var(--accent), #7c76f7);
+                    opacity: 0;
+                    transition: opacity 0.3s;
+                }
+
+                .project-card:hover::after {
+                    opacity: 1;
+                }
+
+            .project-header {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                margin-bottom: 24px;
+            }
+
+            .project-logo {
+                width: 52px;
+                height: 52px;
+                border-radius: 14px;
+                border: 1px solid var(--border);
+                object-fit: contain;
+                background: var(--bg);
+                padding: 8px;
+            }
+
+            .project-logo-fallback {
+                width: 52px;
+                height: 52px;
+                border-radius: 14px;
+                background: var(--accent-soft);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 22px;
+            }
+
+            .project-status {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 4px 12px;
+                border-radius: 100px;
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: 0.04em;
+            }
+
+                .project-status.live {
+                    background: #eeecff;
+                    color: #000000;
+                }
+
+                .project-status.dev {
+                    background: #eeecff;
+                    color: #000000;
+                }
+
+            .status-dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+            }
+
+        .project-status.live .status-dot {
+            background: #00ff37;
+        }
+
+            .project-status.dev .status-dot {
+                background: #f79009;
+                animation: blink 1.4s ease-in-out infinite;
+            }
+
+            @keyframes blink {
+                0%,100% {
+                    opacity: 1
+                }
+
+                50% {
+                    opacity: 0.3
+                }
+            }
+
+            .project-card h3 {
+                font-size: 20px;
+                font-weight: 600;
+                margin-bottom: 10px;
+            }
+
+            .project-card p {
+                font-size: 14px;
+                color: var(--text-secondary);
+                line-height: 1.65;
+                margin-bottom: 24px;
+            }
+
+            .project-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-bottom: 20px;
+            }
+
+            .project-tag {
+                font-size: 11px;
+                font-weight: 500;
+                padding: 4px 11px;
+                border-radius: 100px;
+                background: var(--accent-soft);
+                color: var(--accent);
+            }
+
+            .project-link {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                font-size: 13px;
+                font-weight: 500;
+                color: var(--accent);
+            }
+
+            /* CTA & Footer */
+            .cta-section {
+                margin: 0 40px 80px;
+                border-radius: var(--radius-lg);
+                background: var(--text-primary);
+                padding: 80px 60px;
+                text-align: center;
+                position: relative;
+                overflow: hidden;
+            }
+
+                .cta-section::before {
+                    content: '';
+                    position: absolute;
+                    inset: 0;
+                    background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+                    background-size: 64px 64px;
+                }
+
+                .cta-section::after {
+                    content: '';
+                    position: absolute;
+                    inset: 0;
+                    background: radial-gradient(ellipse at 50% 0%, rgba(91,83,245,0.28) 0%, transparent 60%);
+                    pointer-events: none;
+                }
+
+            .cta-inner {
+                position: relative;
+                z-index: 2;
+            }
+
+            .cta-section h2 {
+                font-family: 'Instrument Serif', serif;
+                font-size: clamp(36px,5vw,60px);
+                font-weight: 400;
+                color: white;
+                margin-bottom: 16px;
+                letter-spacing: -0.02em;
+            }
+
+                .cta-section h2 em {
+                    font-style: italic;
+                    color: rgba(160,155,255,1);
+                }
+
+            .cta-section p {
+                font-size: 16px;
+                color: rgba(255,255,255,0.6);
+                margin-bottom: 40px;
+                font-weight: 300;
+            }
+
+            .cta-actions {
+                display: flex;
+                justify-content: center;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .btn-white {
+                padding: 13px 30px;
+                border-radius: var(--radius);
+                background: white;
+                color: var(--text-primary);
+                font-size: 15px;
+                font-weight: 500;
+                cursor: pointer;
+                border: none;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                transition: box-shadow 0.2s, transform 0.15s;
+            }
+
+                .btn-white:hover {
+                    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+                    transform: translateY(-1px);
+                }
+
+            .btn-ghost-white {
+                padding: 13px 30px;
+                border-radius: var(--radius);
+                background: transparent;
+                border: 1px solid rgba(255,255,255,0.25);
+                color: white;
+                font-size: 15px;
+                font-weight: 400;
+                cursor: pointer;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                transition: border-color 0.2s, background 0.2s;
+            }
+
+                .btn-ghost-white:hover {
+                    border-color: rgba(255,255,255,0.5);
+                    background: rgba(255,255,255,0.06);
+                }
+
+            footer {
+                border-top: 1px solid var(--border);
+                padding: 32px 40px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+
+            .footer-logo {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-weight: 600;
+                font-size: 14px;
+                color: var(--text-primary);
+                text-decoration: none;
+            }
+
+            .footer-links {
+                display: flex;
+                gap: 24px;
+                list-style: none;
+            }
+
+                .footer-links a {
+                    font-size: 13px;
+                    color: var(--text-muted);
+                    text-decoration: none;
+                    transition: color 0.2s;
+                }
+
+                    .footer-links a:hover {
+                        color: var(--text-primary);
+                    }
+
+            footer .copy {
+                font-size: 12px;
+                color: var(--text-muted);
+            }
+
+            /* Modal */
+            .modal-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 500;
+                background: rgba(13,15,26,0.55);
+                backdrop-filter: blur(6px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.25s ease;
+            }
+
+                .modal-overlay.open {
+                    opacity: 1;
+                    pointer-events: all;
+                }
+
+            .modal {
+                background: white;
+                border-radius: var(--radius-lg);
+                box-shadow: var(--shadow-lg);
+                width: 100%;
+                max-width: 540px;
+                overflow: hidden;
+                transform: translateY(28px) scale(0.97);
+                transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1);
+            }
+
+            .modal-overlay.open .modal {
+                transform: translateY(0) scale(1);
+            }
+
+            .modal-header {
+                padding: 24px 28px 20px;
+                border-bottom: 1px solid var(--border);
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+            }
+
+            .modal-header-left {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .modal-logo-wrap {
+                width: 40px;
+                height: 40px;
+                border-radius: 10px;
+                background: var(--accent-soft);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .modal-header h3 {
+                font-size: 17px;
+                font-weight: 600;
+                margin-bottom: 2px;
+            }
+
+            .modal-header p {
+                font-size: 13px;
+                color: var(--text-muted);
+            }
+
+            .modal-close {
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+                border: 1px solid var(--border);
+                background: transparent;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--text-muted);
+                font-size: 16px;
+                transition: background 0.15s, color 0.15s;
+                flex-shrink: 0;
+            }
+
+                .modal-close:hover {
+                    background: var(--bg);
+                    color: var(--text-primary);
+                }
+
+            .modal-body {
+                padding: 28px;
+                display: flex;
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .form-row {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+
+            .form-group {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+
+                .form-group label {
+                    font-size: 12px;
+                    font-weight: 600;
+                    letter-spacing: 0.05em;
+                    text-transform: uppercase;
+                    color: var(--text-muted);
+                }
+
+            .form-input, .form-select, .form-textarea {
+                padding: 11px 14px;
+                border: 1.5px solid var(--border);
+                border-radius: 10px;
+                font-family: 'DM Sans', sans-serif;
+                font-size: 14px;
+                color: var(--text-primary);
+                background: var(--bg);
+                outline: none;
+                width: 100%;
+                transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            }
+
+                .form-input:focus, .form-select:focus, .form-textarea:focus {
+                    border-color: var(--accent);
+                    box-shadow: 0 0 0 3px rgba(91,83,245,0.1);
+                    background: white;
+                }
+
+                .form-input::placeholder, .form-textarea::placeholder {
+                    color: var(--text-muted);
+                }
+
+            .form-select {
+                appearance: none;
+                cursor: pointer;
+            }
+
+            .form-textarea {
+                min-height: 100px;
+                resize: vertical;
+                line-height: 1.6;
+            }
+
+            .field-error {
+                border-color: rgba(240,68,56,0.55) !important;
+                background: #fff8f8 !important;
+            }
+
+            .form-submit {
+                padding: 13px 28px;
+                border-radius: var(--radius);
+                background: var(--accent);
+                color: white;
+                font-size: 15px;
+                font-weight: 500;
+                cursor: pointer;
+                border: none;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+                width: 100%;
+            }
+
+                .form-submit:hover {
+                    background: var(--accent-hover);
+                    box-shadow: 0 4px 16px rgba(91,83,245,0.3);
+                    transform: translateY(-1px);
+                }
+
+            @keyframes fadeUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .reveal {
+                opacity: 0;
+                transform: translateY(22px);
+                transition: opacity 0.55s ease, transform 0.55s ease;
+            }
+
+                .reveal.visible {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+
+            @media (max-width: 768px) {
+                nav {
+                    padding: 0 20px;
+                }
+
+                .nav-links {
+                    display: none;
+                }
+
+                .section {
+                    padding: 60px 20px;
+                }
+
+                .what-layout {
+                    grid-template-columns: 1fr;
+                }
+
+                .pillars-row {
+                    grid-template-columns: 1fr;
+                }
+
+                .projects-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .cta-section {
+                    margin: 0 20px 60px;
+                    padding: 50px 24px;
+                }
+
+                footer {
+                    padding: 24px 20px;
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                .form-row {
+                    grid-template-columns: 1fr;
+                }
+
+                .glass-hex-stack {
+                    transform: scale(0.7);
+                }
+
+                .hero-actions {
+                    flex-direction: column;
+                    width: 100%;
+                }
+
+                .btn-hero, .btn-hero-outline {
+                    width: 100%;
+                    justify-content: center;
+                }
+            }
+    </style>
+</head>
+<body>
+
+    <!-- ══ NAV ══ -->
+    <nav>
+        <a href="#" class="nav-logo">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+                <polygon points="15,1.5 27,8.5 27,21.5 15,28.5 3,21.5 3,8.5" fill="none" stroke="#5b53f5" stroke-width="1.4" />
+                <polygon points="15,7 23,11.5 23,18.5 15,23 7,18.5 7,11.5" fill="rgba(91,83,245,0.15)" />
+                <polygon points="15,12 19,14.5 19,17.5 15,20 11,17.5 11,14.5" fill="#5b53f5" />
+            </svg>
+            HEXES LLC
+        </a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#whatwedo">What We Do</a></li>
+            <li><a href="#projects">Projects</a></li>
+        </ul>
+        <div class="nav-cta">
+            <a href="#projects" class="btn-ghost">Projects</a>
+            <button class="btn-primary" onclick="openModal()">Get in Touch <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5h8M7 3.5l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+        </div>
+    </nav>
+
+    <!-- ══ LUXURY PERFUME STYLE 3D HERO ══ -->
+    <section class="perfume-wrapper" id="about">
+
+        <!-- The Animated Scene -->
+        <div class="perfume-scene">
+
+            <!-- Layer 1: Grid (Slowest, Deep Background) -->
+            <div class="p-layer grid" data-depth="0.05"></div>
+
+            <!-- Layer 2: Particles (Floating Dust/Mist) -->
+            <div class="p-layer particles" data-depth="0.1">
+                <!-- Particles generated by JS for randomness -->
+            </div>
+
+            <!-- Layer 3: Abstract Glass Object (The "Core") -->
+            <div class="p-layer main-object" data-depth="0.2">
+                <div class="glass-hex-stack">
+                    <div class="hex-plate"></div>
+                    <div class="hex-plate"></div>
+                    <div class="hex-plate"></div>
+                    <div class="hex-plate"></div>
+                </div>
+            </div>
+
+            <!-- Layer 4: Hero Text (Foreground, interacts normally) -->
+            <div class="p-layer content" data-depth="0.3">
+
+                <h1 class="hero-title">
+                    Hexes LLC We <br><em>Own</em> &amp; 
+                    <em>Operate </em> Tech 
+                </h1>
+
+                <p class="hero-sub">
+                    HEXES LLC builds, owns, and runs its own SaaS platforms and <br>E-Commerce businesses. A venture studio dedicated <br>to shipping high-impact digital products.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#projects" class="btn-hero">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="14" height="14" rx="3" stroke="currentColor" stroke-width="1.5" /><path d="M5 8h6M8 5v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+                        See Our Projects
+                    </a>
+                    <button class="btn-hero-outline" onclick="openModal()">Get in Touch →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gradient Fade -->
+        <div class="perfume-fade"></div>
+    </section>
+
+    <!-- ══ STATS ══ -->
+    <div class="stats-bar reveal" style="background: white; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 40px;">
+        <div style="max-width: 900px; margin: 0 auto; display: flex; justify-content: center; gap: 64px; flex-wrap: wrap;">
+            <div class="stat" style="text-align: center;"><span class="stat-num" style="font-family: 'Instrument Serif', serif; font-size: 40px; color: var(--text-primary); line-height: 1; display: block;">2+</span><div class="stat-label" style="font-size: 13px; color: #9098b8; margin-top: 4px;">Products in Portfolio</div></div>
+            <div class="stat" style="text-align: center;"><span class="stat-num" style="font-family: 'Instrument Serif', serif; font-size: 40px; color: var(--text-primary); line-height: 1; display: block;">SaaS</span><div class="stat-label" style="font-size: 13px; color: #9098b8; margin-top: 4px;">We Build &amp; Own</div></div>
+            <div class="stat" style="text-align: center;"><span class="stat-num" style="font-family: 'Instrument Serif', serif; font-size: 40px; color: var(--text-primary); line-height: 1; display: block;">E-Com</span><div class="stat-label" style="font-size: 13px; color: #9098b8; margin-top: 4px;">We Build &amp; Own</div></div>
+            <div class="stat" style="text-align: center;"><span class="stat-num" style="font-family: 'Instrument Serif', serif; font-size: 40px; color: var(--text-primary); line-height: 1; display: block;">100%</span><div class="stat-label" style="font-size: 13px; color: #9098b8; margin-top: 4px;">In-House Built</div></div>
+        </div>
+    </div>
+
+    <!-- ══ WHAT WE DO ══ -->
+    <section class="section reveal" id="whatwedo">
+        <span class="section-tag">What We Do</span>
+        <h2 class="section-title">Building, Owning, and Scaling Digital Products</h2>
+        <p class="section-sub">HEXES LLC is a ventures studio. We personally operate businesses in two verticals, managing the entire lifecycle from development to growth.</p>
+
+        <div class="what-layout">
+            <div class="what-card dark">
+                <div class="what-icon">🚀</div>
+                <h3>Software as a Service</h3>
+                <p>We design, build, and operate our own SaaS products. From AI-powered tools to community platforms — every product is built in-house, owned by us, and iterated based on real user data.</p>
+                <div class="own-chip"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> We run this ourselves</div>
+            </div>
+            <div class="what-card">
+                <div class="what-icon">🛒</div>
+                <h3>E-Commerce</h3>
+                <p>HEXES operates its own online businesses, managing supply chain decisions and optimizing conversion funnels. We focus on creating seamless customer experiences and scalable retail operations.</p>
+                <div class="own-chip"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> We run this ourselves</div>
+            </div>
+            <div class="pillars-row" style="grid-column:span 2;">
+                <div class="pillar-mini"><h4>⚙️ Full-Stack Product Engineering</h4><p>Design, code, infrastructure — all owned in-house. We move fast because there's no middleman between idea and shipped product.</p></div>
+                <div class="pillar-mini"><h4>📐 Ventures Studio Model</h4><p>We launch products, learn from real data, and double down on what works. Our portfolio grows with every cycle.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ PROJECTS ══ -->
+    <section class="section reveal" id="projects">
+        <span class="section-tag">Our Portfolio</span>
+        <h2 class="section-title">To name a few <br> products we've shipped</h2>
+        <p class="section-sub">A snapshot of what HEXES has built. Each product is live (or in active development), and owned entirely by us.</p>
+
+        <div class="projects-grid">
+            <!-- F-GurusKicker -->
+            <a href="https://f-guruskicker.netlify.app" target="_blank" class="project-card">
+                <div class="project-header">
+                    <img src="https://f-guruskicker.netlify.app/logoKicker.png" class="project-logo" alt="F-GurusKicker" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                    <div class="project-logo-fallback" style="display:none;">⚡</div>
+                    <span class="project-status live"><span class="status-dot"></span> Live</span>
+                </div>
+                <h3>Fake Gurus Kicker</h3>
+                <p>An AI-powered moderation bot for Discord communities. Automatically detects and flags scam content, fake guru posts, and MLM spam.</p>
+                <div class="project-tags"><span class="project-tag">SaaS</span><span class="project-tag">AI / SLMs</span><span class="project-tag">Moderation</span></div>
+                <div class="project-link">Visit project <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5h8M7 3.5l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+            </a>
+
+            <!-- Dataship -->
+            <a href="https://dataship.netlify.app" target="_blank" class="project-card">
+                <div class="project-header">
+                    <img src="https://dataship.netlify.app/logo.png" class="project-logo" alt="Dataship" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                    <div class="project-logo-fallback" style="display:none;">📊</div>
+                    <span class="project-status dev"><span class="status-dot"></span> Under Dev</span>
+                </div>
+                <h3>Dataship</h3>
+                <p>A data management and analytics platform built for modern businesses. Centralizes your data pipeline and delivers actionable insights.</p>
+                <div class="project-tags"><span class="project-tag">SaaS</span><span class="project-tag">Analytics</span><span class="project-tag">Data</span></div>
+                <div class="project-link">Visit project <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5h8M7 3.5l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+            </a>
+        </div>
+    </section>
+
+    <!-- ══ CTA ══ -->
+    <section class="cta-section reveal" id="contact">
+        <div class="cta-inner">
+            <h2>Let's build something <em>great</em></h2>
+            <p>HEXES LLC is open to partnerships, investments, and meaningful conversations.</p>
+            <div class="cta-actions">
+                <button class="btn-white" onclick="openModal()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.5" /><path d="M1 5.5l7 4.5 7-4.5" stroke="currentColor" stroke-width="1.5" /></svg> Get in Touch</button>
+                <a href="#projects" class="btn-ghost-white">View Projects →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ FOOTER ══ -->
+    <footer>
+        <a href="#" class="footer-logo">
+            <svg width="22" height="22" viewBox="0 0 30 30" fill="none">
+                <polygon points="15,1.5 27,8.5 27,21.5 15,28.5 3,21.5 3,8.5" fill="none" stroke="#5b53f5" stroke-width="1.4" />
+                <polygon points="15,7 23,11.5 23,18.5 15,23 7,18.5 7,11.5" fill="rgba(91,83,245,0.2)" />
+                <polygon points="15,12 19,14.5 19,17.5 15,20 11,17.5 11,14.5" fill="#5b53f5" />
+            </svg>
+            HEXES LLC
+        </a>
+        <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#whatwedo">What We Do</a></li>
+            <li><a href="#projects">Projects</a></li>
+        </ul>
+        <span class="copy">© 2026 HEXES LLC — Michigan, USA</span>
+    </footer>
+
+    <!-- ══ CONTACT MODAL ══ -->
+    <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <div class="modal-logo-wrap"><svg width="22" height="22" viewBox="0 0 30 30" fill="none"><polygon points="15,1.5 27,8.5 27,21.5 15,28.5 3,21.5 3,8.5" fill="none" stroke="#5b53f5" stroke-width="1.4" /><polygon points="15,7 23,11.5 23,18.5 15,23 7,18.5 7,11.5" fill="rgba(91,83,245,0.3)" /><polygon points="15,12 19,14.5 19,17.5 15,20 11,17.5 11,14.5" fill="#5b53f5" /></svg></div>
+                    <div><h3>Get in Touch</h3><p>HEXES LLC · hx.llc.michigan@gmail.com</p></div>
+                </div>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row"><div class="form-group"><label for="fname">First Name *</label><input id="fname" type="text" class="form-input" placeholder="John" /></div><div class="form-group"><label for="lname">Last Name</label><input id="lname" type="text" class="form-input" placeholder="Doe" /></div></div>
+                <div class="form-group"><label for="topic">Topic *</label><select id="topic" class="form-select"><option value="">Select a topic…</option><option value="Partnership Inquiry">Partnership Inquiry</option><option value="Investment Opportunity">Investment Opportunity</option><option value="Product Feedback">Product Feedback</option><option value="Collaboration">Collaboration</option><option value="General Inquiry">General Inquiry</option></select></div>
+                <div class="form-group"><label for="message">Message *</label><textarea id="message" class="form-textarea" placeholder="Tell us what's on your mind…"></textarea></div>
+                <button class="form-submit" onclick="handleSubmit()">Send via Gmail <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M9 4l3.5 3.5L9 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ── Perfume Style 3D Parallax (Luxury Smooth) ─────────────────────────── */
+
+        // 1. Generate Particles
+        const particleContainer = document.querySelector('.p-layer.particles');
+        const particleCount = 20;
+        for (let i = 0; i < particleCount; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            const size = Math.random() * 4 + 2 + 'px';
+            p.style.width = size;
+            p.style.height = size;
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            p.style.animationDelay = (Math.random() * 5) + 's';
+            particleContainer.appendChild(p);
+        }
+
+        // 2. Smooth Lerp Parallax Logic
+        const layers = document.querySelectorAll('.p-layer');
+
+        let scrollY = 0;
+        let currentScrollY = 0;
+        let targetScrollY = 0;
+
+        // Linear Interpolation helper for smoothness
+        const lerp = (start, end, factor) => start + (end - start) * factor;
+
+        function animate() {
+            targetScrollY = window.scrollY;
+
+            // Smooth damping factor (lower = smoother/slower)
+            currentScrollY = lerp(currentScrollY, targetScrollY, 0.08);
+
+            // Only animate if near hero to save resources, or keep global for smooth effect
+            if (window.scrollY < window.innerHeight) {
+                layers.forEach(layer => {
+                    const depth = parseFloat(layer.getAttribute('data-depth'));
+                    // Move along Y axis based on scroll
+                    // Negative depth moves up (faster), positive depth moves down (slower) or vice versa
+                    // We want deep background to move SLOWER (positive depth in this context implies "further back" logic often)
+                    // Standard parallax: foreground moves fast, background moves slow.
+
+                    const movement = currentScrollY * depth * 2.5;
+
+                    // Add slight rotation for that "3D floating" feel
+                    const rotateX = currentScrollY * 0.01 * depth;
+
+                    layer.style.transform = `translate3d(0, ${movement}px, 0) rotateX(${rotateX}deg)`;
+                });
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        /* ── Scroll reveal ────────────────────────────── */
+        const obs = new IntersectionObserver(
+            entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+            { threshold: 0.08 }
+        );
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+        /* ── Modal ────────────────────────────────────── */
+        function openModal() {
+            document.getElementById('modalOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        function handleOverlayClick(e) {
+            if (e.target === document.getElementById('modalOverlay')) closeModal();
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+        /* ── Contact form ─────────────────────────────── */
+        function handleSubmit() {
+            const fname = document.getElementById('fname').value.trim();
+            const lname = document.getElementById('lname').value.trim();
+            const topic = document.getElementById('topic').value;
+            let message = document.getElementById('message').value.trim();
+
+            let hasError = false;
+            [
+                { id: 'fname', val: fname },
+                { id: 'topic', val: topic },
+                { id: 'message', val: message }
+            ].forEach(({ id, val }) => {
+                const el = document.getElementById(id);
+                if (!val) {
+                    el.classList.add('field-error');
+                    setTimeout(() => el.classList.remove('field-error'), 2200);
+                    hasError = true;
+                }
+            });
+            if (hasError) return;
+
+            const email = 'hx.llc.michigan@gmail.com';
+            const fullMsg = message + `\n\n[${fname}${lname ? ' ' + lname : ''}]`;
+            const subject = encodeURIComponent(topic);
+            const body = encodeURIComponent(fullMsg);
+            const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}&body=${body}`;
+            window.open(url, '_blank').focus();
+            closeModal();
+        }
+    </script>
+</body>
+</html>
